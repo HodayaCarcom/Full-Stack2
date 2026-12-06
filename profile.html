@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CandyLand | My Profile</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/profile.js" defer></script>
+</head>
+
+<body class="profile-page">
+
+    <!-- Navigation -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="games.html" class="brand">
+                🍭 CandyLand
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <a href="games.html">
+                    🎮 Games
+                </a>
+
+                <a href="games.html#leaderboard">
+                    🏆 Leaderboard
+                </a>
+
+                <a href="profile.html" class="active"
+                   aria-current="page">
+                    👤 My Profile
+                </a>
+
+            </nav>
+
+            <div class="header-user">
+
+                <span class="user-avatar">🍬</span>
+
+                <span id="headerUsername">Player</span>
+
+                <button id="logoutBtn"
+                        class="logout-btn"
+                        type="button">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container profile-main">
+
+        <!-- Profile banner -->
+
+        <section class="profile-banner">
+
+            <div class="profile-identity">
+
+                <div class="profile-avatar">
+                    🍭
+                </div>
+
+                <div class="profile-intro">
+
+                    <span class="section-label">
+                        MY SWEET JOURNEY
+                    </span>
+
+                    <h1 id="profileUsername">Player</h1>
+
+                    <p id="profileFullName">
+                        CandyLand Player
+                    </p>
+
+                    <span id="playerRank" class="player-rank">
+                        🍬 Sweet Beginner
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="profile-decoration" aria-hidden="true">
+                <span>🍬</span>
+                <span>🧁</span>
+                <span>🍩</span>
+            </div>
+
+        </section>
+
+        <!-- Player statistics -->
+
+        <section class="statistics-section"
+                 aria-label="Player statistics">
+
+            <article class="stat-card">
+
+                <span class="stat-icon pink-icon">⭐</span>
+
+                <div>
+                    <p>Total Points</p>
+                    <h2 id="totalPoints">0</h2>
+                </div>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-icon purple-icon">🎮</span>
+
+                <div>
+                    <p>Games Played</p>
+                    <h2 id="gamesPlayed">0</h2>
+                </div>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-icon mint-icon">🏆</span>
+
+                <div>
+                    <p>Best Score</p>
+                    <h2 id="bestScore">0</h2>
+                </div>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-icon orange-icon">⏱️</span>
+
+                <div>
+                    <p>Time Played</p>
+                    <h2 id="totalPlayTime">0 min</h2>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Account information and personal records -->
+
+        <div class="profile-grid">
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <span class="panel-icon">👤</span>
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Your CandyLand account details</p>
+                    </div>
+
+                </div>
+
+                <dl class="personal-details">
+
+                    <div class="detail-row">
+                        <dt>First Name</dt>
+                        <dd id="profileFirstName">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                        <dt>Last Name</dt>
+                        <dd id="profileLastName">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                        <dt>Username</dt>
+                        <dd id="profileUsernameDetail">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                        <dt>Email Address</dt>
+                        <dd id="profileEmail">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                        <dt>Date of Birth</dt>
+                        <dd id="profileBirthDate">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                        <dt>Member Since</dt>
+                        <dd id="memberSince">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                        <dt>Last Login</dt>
+                        <dd id="lastLogin">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                        <dt>Total Logins</dt>
+                        <dd id="totalLogins">0</dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- Personal records -->
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <span class="panel-icon">🏅</span>
+
+                    <div>
+                        <h2>Personal Records</h2>
+                        <p>Your sweetest performances</p>
+                    </div>
+
+                </div>
+
+                <article class="record-card catch-record">
+
+                    <span class="record-icon">🧺</span>
+
+                    <div class="record-info">
+                        <h3>Candy Catch</h3>
+                        <p>Personal best score</p>
+                        <strong id="catchBestScore">0</strong>
+                        <span> points</span>
+                    </div>
+
+                    <a href="candy-catch.html"
+                       class="record-link">
+                        Play →
+                    </a>
+
+                </article>
+
+                <article class="record-card memory-record">
+
+                    <span class="record-icon">🍭</span>
+
+                    <div class="record-info">
+                        <h3>Candy Memory</h3>
+                        <p>Personal best score</p>
+                        <strong id="memoryBestScore">0</strong>
+                        <span> points</span>
+                    </div>
+
+                    <a href="candy-memory.html"
+                       class="record-link">
+                        Play →
+                    </a>
+
+                </article>
+
+                <!-- Rank progress -->
+
+                <div class="rank-progress">
+
+                    <div class="progress-heading">
+                        <h3>Next Rank</h3>
+                        <span id="nextRankName">Candy Explorer</span>
+                    </div>
+
+                    <progress id="rankProgress"
+                              value="0"
+                              max="500"
+                              aria-label="Progress to next rank">
+                        0%
+                    </progress>
+
+                    <p id="rankProgressText">
+                        0 / 500 points
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Achievements -->
+
+        <section class="achievements-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    SWEET REWARDS
+                </span>
+
+                <h2>My Achievements</h2>
+
+                <p>
+                    Play games and complete challenges
+                    to unlock special achievements.
+                </p>
+
+            </div>
+
+            <div class="achievements-grid">
+
+                <article id="achievementFirstGame"
+                         class="achievement-card locked">
+
+                    <span class="achievement-icon">🎮</span>
+
+                    <h3>First Adventure</h3>
+
+                    <p>Complete your first game.</p>
+
+                    <span class="achievement-status">
+                        🔒 Locked
+                    </span>
+
+                </article>
+
+                <article id="achievement500Points"
+                         class="achievement-card locked">
+
+                    <span class="achievement-icon">⭐</span>
+
+                    <h3>Sweet Collector</h3>
+
+                    <p>Earn 500 total points.</p>
+
+                    <span class="achievement-status">
+                        🔒 Locked
+                    </span>
+
+                </article>
+
+                <article id="achievementCatch"
+                         class="achievement-card locked">
+
+                    <span class="achievement-icon">🧺</span>
+
+                    <h3>Candy Master</h3>
+
+                    <p>Score 300 points in Candy Catch.</p>
+
+                    <span class="achievement-status">
+                        🔒 Locked
+                    </span>
+
+                </article>
+
+                <article id="achievementMemory"
+                         class="achievement-card locked">
+
+                    <span class="achievement-icon">🧠</span>
+
+                    <h3>Memory Genius</h3>
+
+                    <p>Complete Candy Memory on hard mode.</p>
+
+                    <span class="achievement-status">
+                        🔒 Locked
+                    </span>
+
+                </article>
+
+                <article id="achievement10Games"
+                         class="achievement-card locked">
+
+                    <span class="achievement-icon">🍩</span>
+
+                    <h3>Sweet Addict</h3>
+
+                    <p>Complete 10 games.</p>
+
+                    <span class="achievement-status">
+                        🔒 Locked
+                    </span>
+
+                </article>
+
+                <article id="achievement2000Points"
+                         class="achievement-card locked">
+
+                    <span class="achievement-icon">👑</span>
+
+                    <h3>Candy Champion</h3>
+
+                    <p>Earn 2,000 total points.</p>
+
+                    <span class="achievement-status">
+                        🔒 Locked
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Game history -->
+
+        <section class="dashboard-panel history-section">
+
+            <div class="panel-heading">
+
+                <span class="panel-icon">📋</span>
+
+                <div>
+                    <h2>Game History</h2>
+                    <p>Explore your previous games and results</p>
+                </div>
+
+            </div>
+
+            <div class="history-filters">
+
+                <div class="filter-group">
+
+                    <label for="gameFilter">
+                        Filter by Game
+                    </label>
+
+                    <select id="gameFilter">
+                        <option value="all">All Games</option>
+                        <option value="candy-catch">Candy Catch</option>
+                        <option value="candy-memory">Candy Memory</option>
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="difficultyFilter">
+                        Difficulty
+                    </label>
+
+                    <select id="difficultyFilter">
+                        <option value="all">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="historySort">
+                        Sort By
+                    </label>
+
+                    <select id="historySort">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="highest">Highest Score</option>
+                        <option value="lowest">Lowest Score</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Game</th>
+                            <th scope="col">Difficulty</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Duration</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Result</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyBody">
+
+                        <tr>
+
+                            <td colspan="6" class="empty-state">
+
+                                <span class="empty-icon">🍬</span>
+
+                                <p>No game history yet.</p>
+
+                                <a href="games.html">
+                                    Start your first adventure!
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="historyCount" class="history-count">
+                Showing 0 games
+            </p>
+
+        </section>
+
+        <div class="back-to-games">
+
+            <a href="games.html" class="btn btn-primary">
+                🎮 Back to Games
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <a href="games.html" class="brand">
+            🍭 CandyLand
+        </a>
+
+        <p>A sweet world of games and endless fun.</p>
+
+        <p>&copy; 2026 CandyLand. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

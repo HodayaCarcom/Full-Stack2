@@ -1,0 +1,593 @@
+
+/* =========================
+   CandyLand - Player Profile
+   ========================= */
+
+.profile-main {
+    padding-top: 35px;
+    padding-bottom: 60px;
+}
+
+/* Profile banner */
+
+.profile-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 40px;
+    min-height: 230px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(
+        120deg,
+        #fce7f3,
+        #e9d5ff,
+        #f9a8d4
+    );
+    box-shadow: var(--shadow);
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.profile-avatar {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid var(--white);
+    border-radius: 50%;
+    background-color: #fff5fa;
+    box-shadow: var(--shadow);
+    font-size: 65px;
+}
+
+.profile-intro {
+    min-width: 0;
+}
+
+.profile-intro h1 {
+    font-size: 2.5rem;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-intro p {
+    color: var(--muted);
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.player-rank {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 25px;
+    background-color: var(--white);
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.profile-decoration {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 55px;
+}
+
+.profile-decoration span {
+    display: inline-block;
+    animation: candy-float 3s ease-in-out infinite;
+}
+
+.profile-decoration span:nth-child(2) {
+    font-size: 80px;
+    animation-delay: 0.5s;
+}
+
+.profile-decoration span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+/* Personal information */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.personal-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row dt {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.detail-row dd {
+    min-width: 0;
+    text-align: right;
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Personal records */
+
+.record-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    transition: transform 0.25s;
+}
+
+.record-card:hover {
+    transform: translateY(-3px);
+}
+
+.catch-record {
+    background: linear-gradient(
+        135deg,
+        #fce7f3,
+        #fdf2f8
+    );
+}
+
+.memory-record {
+    background: linear-gradient(
+        135deg,
+        #ede9fe,
+        #f5f3ff
+    );
+}
+
+.record-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    border-radius: 15px;
+    font-size: 35px;
+}
+
+.record-info {
+    flex-grow: 1;
+}
+
+.record-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.record-info p {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.record-info strong {
+    color: var(--primary-dark);
+    font-size: 1.7rem;
+}
+
+.record-info span {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.record-link {
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Rank progress */
+
+.rank-progress {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: #fff5fa;
+}
+
+.progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.progress-heading h3 {
+    font-size: 0.95rem;
+}
+
+.progress-heading span {
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.rank-progress progress {
+    width: 100%;
+    height: 15px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #efdce9;
+    accent-color: var(--primary);
+}
+
+.rank-progress progress::-webkit-progress-bar {
+    background-color: #efdce9;
+    border-radius: 20px;
+}
+
+.rank-progress progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #ec4899,
+        #a78bfa
+    );
+    border-radius: 20px;
+}
+
+.rank-progress progress::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        #ec4899,
+        #a78bfa
+    );
+    border-radius: 20px;
+}
+
+.rank-progress p {
+    text-align: center;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* Achievements */
+
+.achievements-section {
+    margin-top: 55px;
+    margin-bottom: 55px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.achievement-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 28px 20px;
+    background-color: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(130, 50, 110, 0.06);
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+}
+
+.achievement-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(
+        135deg,
+        #fce7f3,
+        #ede9fe
+    );
+    border-radius: 50%;
+    font-size: 45px;
+}
+
+.achievement-card h3 {
+    font-size: 1.05rem;
+}
+
+.achievement-card p {
+    flex-grow: 1;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.achievement-status {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.achievement-card.locked .achievement-icon {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.achievement-card.locked .achievement-status {
+    background-color: #f0eaf1;
+    color: var(--muted);
+}
+
+.achievement-card.unlocked {
+    border-color: #f9c74f;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fffbeb
+    );
+}
+
+.achievement-card.unlocked .achievement-icon {
+    background: linear-gradient(
+        135deg,
+        #fef3c7,
+        #fde68a
+    );
+    animation: achievement-pop 0.5s ease;
+}
+
+.achievement-card.unlocked .achievement-status {
+    background-color: #dcfce7;
+    color: var(--success);
+}
+
+@keyframes achievement-pop {
+
+    0% {
+        transform: scale(0.8);
+    }
+
+    60% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Game history */
+
+.history-section {
+    margin-top: 30px;
+}
+
+.history-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: #fff5fa;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-group label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background-color: var(--white);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.filter-group select:focus {
+    border-color: var(--primary);
+}
+
+/* History table */
+
+.history-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table th {
+    padding: 14px 12px;
+    background-color: #fce7f3;
+    color: var(--primary-dark);
+    font-size: 0.82rem;
+}
+
+.history-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+.history-table tbody tr:hover {
+    background-color: #fff5fa;
+}
+
+.history-count {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* Difficulty labels */
+
+.difficulty-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.difficulty-badge.easy {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.difficulty-badge.medium {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.difficulty-badge.hard {
+    background-color: #ffe4e6;
+    color: #be123c;
+}
+
+/* Result labels */
+
+.result-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.result-badge.completed {
+    background-color: #dcfce7;
+    color: var(--success);
+}
+
+.result-badge.game-over {
+    background-color: #ffe4e6;
+    color: var(--error);
+}
+
+.history-score {
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* Back button */
+
+.back-to-games {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+/* Responsive design */
+
+@media (max-width: 950px) {
+
+    .profile-decoration {
+        display: none;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .profile-banner {
+        justify-content: center;
+        padding: 25px;
+    }
+
+    .profile-identity {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 50px;
+    }
+
+    .profile-intro h1 {
+        font-size: 1.8rem;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .record-card {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .record-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+    }
+
+    .detail-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .history-filters {
+        flex-direction: column;
+    }
+}

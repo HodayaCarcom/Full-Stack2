@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CandyLand | Candy Memory</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/candy-catch.css">
+    <link rel="stylesheet" href="css/candy-memory.css">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/candy-memory.js" defer></script>
+</head>
+
+<body class="memory-page">
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="games.html" class="brand">
+                🍭 CandyLand
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="games.html" class="active">🎮 Games</a>
+                <a href="games.html#leaderboard">🏆 Leaderboard</a>
+                <a href="profile.html">👤 My Profile</a>
+            </nav>
+
+            <div class="header-user">
+                <span class="user-avatar">🍬</span>
+                <span id="headerUsername">Player</span>
+                <button id="logoutBtn" class="logout-btn" type="button">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container game-main">
+
+        <a href="games.html" class="back-link">
+            ← Back to Games
+        </a>
+
+        <section class="game-title-banner memory-title">
+            <span class="section-label">MEMORY CHALLENGE</span>
+            <h1>🍭 Candy Memory</h1>
+            <p>Flip the cards, match the candies and train your memory!</p>
+        </section>
+
+        <div class="game-layout">
+
+            <section class="game-panel" aria-label="Candy Memory game">
+
+                <!-- Statistics -->
+
+                <div class="game-hud memory-hud">
+
+                    <div class="hud-item">
+                        <span>⭐ Score</span>
+                        <strong id="memoryScore">0</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>🔄 Moves</span>
+                        <strong id="memoryMoves">0</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>🍬 Pairs</span>
+                        <strong id="memoryPairs">0 / 6</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>⏱️ Time</span>
+                        <strong id="memoryTime">00:00</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>🏆 Best</span>
+                        <strong id="memoryBest">0</strong>
+                    </div>
+
+                </div>
+
+                <!-- Progress -->
+
+                <div class="memory-progress">
+
+                    <div class="memory-progress-heading">
+                        <span>Matching Progress</span>
+                        <strong id="memoryProgressText">0%</strong>
+                    </div>
+
+                    <progress id="memoryProgress"
+                              value="0" max="100"
+                              aria-label="Matching progress">
+                        0%
+                    </progress>
+
+                </div>
+
+                <!-- Game area -->
+
+                <div id="memoryArea" class="memory-area">
+
+                    <div id="memoryBoard"
+                         class="memory-board easy-board"
+                         aria-label="Memory cards">
+
+                        <!-- Cards will be created using JavaScript -->
+
+                    </div>
+
+                    <!-- Start screen -->
+
+                    <div id="memoryStartScreen" class="game-overlay">
+
+                        <div class="overlay-content">
+                            <span class="overlay-icon">🧠</span>
+                            <h2>Ready to Match?</h2>
+                            <p>Find all the matching candy pairs!</p>
+
+                            <div class="difficulty-selection">
+
+                                <label for="memoryDifficulty">
+                                    Choose Difficulty
+                                </label>
+
+                                <select id="memoryDifficulty">
+                                    <option value="easy">Easy - 12 Cards</option>
+                                    <option value="medium">Medium - 16 Cards</option>
+                                    <option value="hard">Hard - 24 Cards</option>
+                                </select>
+
+                            </div>
+
+                            <button id="memoryStartBtn"
+                                    class="btn btn-primary" type="button">
+                                ▶ Start Game
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Pause screen -->
+
+                    <div id="memoryPauseScreen" class="game-overlay hidden">
+
+                        <div class="overlay-content">
+                            <span class="overlay-icon">⏸️</span>
+                            <h2>Game Paused</h2>
+                            <p>Ready when you are!</p>
+
+                            <button id="memoryResumeBtn"
+                                    class="btn btn-primary" type="button">
+                                Continue Playing
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- End screen -->
+
+                    <div id="memoryEndScreen" class="game-overlay hidden">
+
+                        <div class="overlay-content">
+
+                            <span class="overlay-icon">🎉</span>
+
+                            <h2>Sweet Victory!</h2>
+
+                            <p>You matched all the candies!</p>
+
+                            <strong id="memoryFinalScore"
+                                    class="final-score">0</strong>
+
+                            <div class="memory-results">
+
+                                <div>
+                                    <span>Moves</span>
+                                    <strong id="memoryFinalMoves">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Time</span>
+                                    <strong id="memoryFinalTime">00:00</strong>
+                                </div>
+
+                            </div>
+
+                            <p id="memoryResultMessage"></p>
+
+                            <button id="memoryRestartBtn"
+                                    class="btn btn-primary" type="button">
+                                🔄 Play Again
+                            </button>
+
+                            <a href="games.html" class="btn btn-secondary">
+                                Back to Games
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p id="memoryMessage" class="memory-message"
+                   role="status" aria-live="polite">
+                    Choose a difficulty and start playing!
+                </p>
+
+                <div class="game-controls">
+
+                    <button id="memoryPauseBtn"
+                            class="btn btn-secondary"
+                            type="button" disabled>
+                        ⏸ Pause
+                    </button>
+
+                    <button id="memoryResetBtn"
+                            class="btn btn-secondary" type="button">
+                        🔄 Restart
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Instructions -->
+
+            <aside class="game-sidebar">
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <span class="panel-icon">📖</span>
+                        <div>
+                            <h2>How to Play</h2>
+                            <p>Find the matching pairs</p>
+                        </div>
+                    </div>
+
+                    <ol class="instructions-list">
+                        <li>Choose your difficulty level.</li>
+                        <li>Click a card to reveal its candy.</li>
+                        <li>Click another card to find a match.</li>
+                        <li>Matching cards remain face up.</li>
+                        <li>Different cards flip back automatically.</li>
+                        <li>Match all pairs to win!</li>
+                    </ol>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <span class="panel-icon">⭐</span>
+                        <div>
+                            <h2>Scoring System</h2>
+                            <p>Collect sweet points</p>
+                        </div>
+                    </div>
+
+                    <div class="candy-guide-row">
+                        <span>Matching pair</span>
+                        <strong>+50</strong>
+                    </div>
+
+                    <div class="candy-guide-row danger">
+                        <span>Incorrect match</span>
+                        <strong>-5</strong>
+                    </div>
+
+                    <div class="candy-guide-row">
+                        <span>Completion bonus</span>
+                        <strong>+100</strong>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <span class="panel-icon">🎯</span>
+                        <div>
+                            <h2>Difficulty Levels</h2>
+                        </div>
+                    </div>
+
+                    <div class="level-info easy-level">
+                        <strong>Easy</strong>
+                        <p>12 cards and 6 matching pairs.</p>
+                    </div>
+
+                    <div class="level-info medium-level">
+                        <strong>Medium</strong>
+                        <p>16 cards and 8 matching pairs.</p>
+                    </div>
+
+                    <div class="level-info hard-level">
+                        <strong>Hard</strong>
+                        <p>24 cards and 12 matching pairs.</p>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <span class="panel-icon">💡</span>
+                        <div>
+                            <h2>Sweet Tip</h2>
+                        </div>
+                    </div>
+
+                    <p class="memory-tip">
+                        Try to remember the location of each candy.
+                        Fewer incorrect matches mean a higher score!
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="games.html" class="brand">🍭 CandyLand</a>
+        <p>A sweet world of games and endless fun.</p>
+        <p>&copy; 2026 CandyLand. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

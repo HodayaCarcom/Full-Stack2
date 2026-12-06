@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CandyLand | Games</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/games.js" defer></script>
+</head>
+
+<body class="games-page">
+
+    <!-- Navigation -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="games.html" class="brand">
+                🍭 CandyLand
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <a href="games.html" class="active"
+                   aria-current="page">
+                    🎮 Games
+                </a>
+
+                <a href="#leaderboard">
+                    🏆 Leaderboard
+                </a>
+
+                <a href="profile.html">
+                    👤 My Profile
+                </a>
+
+            </nav>
+
+            <div class="header-user">
+
+                <span class="user-avatar">🍬</span>
+
+                <span id="headerUsername">
+                    Player
+                </span>
+
+                <button id="logoutBtn"
+                        class="logout-btn"
+                        type="button">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container dashboard">
+
+        <!-- Welcome section -->
+
+        <section class="welcome-banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">
+                    YOUR SWEET ADVENTURE
+                </span>
+
+                <h1>
+                    Welcome, <span id="welcomeUsername">Player</span>!
+                </h1>
+
+                <p>
+                    Discover exciting games, collect sweet points
+                    and challenge yourself to become the ultimate
+                    CandyLand champion!
+                </p>
+
+                <a href="#games" class="btn btn-primary">
+                    🎮 Start Playing
+                </a>
+
+            </div>
+
+            <div class="banner-decoration" aria-hidden="true">
+                <span class="hero-candy">🍭</span>
+                <span class="small-candy candy-a">🍬</span>
+                <span class="small-candy candy-b">🍩</span>
+                <span class="small-candy candy-c">🧁</span>
+                <span class="small-candy candy-d">🍫</span>
+            </div>
+
+        </section>
+
+        <!-- Player statistics -->
+
+        <section class="statistics-section"
+                 aria-label="Player statistics">
+
+            <article class="stat-card">
+
+                <span class="stat-icon pink-icon">⭐</span>
+
+                <div>
+                    <p>Total Points</p>
+                    <h2 id="totalPoints">0</h2>
+                </div>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-icon purple-icon">🎮</span>
+
+                <div>
+                    <p>Games Played</p>
+                    <h2 id="gamesPlayed">0</h2>
+                </div>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-icon mint-icon">🏆</span>
+
+                <div>
+                    <p>Best Score</p>
+                    <h2 id="bestScore">0</h2>
+                </div>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-icon orange-icon">⏱️</span>
+
+                <div>
+                    <p>Time Played</p>
+                    <h2 id="totalPlayTime">0 min</h2>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Games catalog -->
+
+        <section id="games" class="games-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">LET'S PLAY</span>
+
+                <h2>Choose Your Sweet Challenge</h2>
+
+                <p>
+                    Explore our candy-themed games and discover
+                    your next favorite challenge.
+                </p>
+
+            </div>
+
+            <div class="games-grid">
+
+                <!-- Candy Catch -->
+
+                <article class="game-card">
+
+                    <div class="game-cover catch-cover">
+
+                        <span class="game-status available">
+                            Available
+                        </span>
+
+                        <div class="cover-decoration">
+                            🍬 🍭 🍫
+                        </div>
+
+                        <span class="game-emoji">🧺</span>
+
+                    </div>
+
+                    <div class="game-card-content">
+
+                        <span class="game-category">
+                            ARCADE
+                        </span>
+
+                        <h3>Candy Catch</h3>
+
+                        <p>
+                            Catch falling candies, avoid dangerous
+                            bombs and collect as many points as possible!
+                        </p>
+
+                        <div class="game-details">
+                            <span>⚡ Fast-paced</span>
+                            <span>🎯 3 Levels</span>
+                        </div>
+
+                        <a href="candy-catch.html"
+                           class="btn btn-primary">
+                            Play Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Candy Memory -->
+
+                <article class="game-card">
+
+                    <div class="game-cover memory-cover">
+
+                        <span class="game-status available">
+                            Available
+                        </span>
+
+                        <div class="memory-preview"
+                             aria-hidden="true">
+
+                            <span>🍭</span>
+                            <span>?</span>
+                            <span>?</span>
+                            <span>🍭</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="game-card-content">
+
+                        <span class="game-category">
+                            PUZZLE
+                        </span>
+
+                        <h3>Candy Memory</h3>
+
+                        <p>
+                            Flip the cards, find matching candies
+                            and put your memory skills to the test!
+                        </p>
+
+                        <div class="game-details">
+                            <span>🧠 Brain Training</span>
+                            <span>🎯 3 Levels</span>
+                        </div>
+
+                        <a href="candy-memory.html"
+                           class="btn btn-primary">
+                            Play Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Cupcake Puzzle -->
+
+                <article class="game-card coming-soon">
+
+                    <div class="game-cover cupcake-cover">
+
+                        <span class="game-status development">
+                            Coming Soon
+                        </span>
+
+                        <span class="game-emoji">🧁</span>
+
+                    </div>
+
+                    <div class="game-card-content">
+
+                        <span class="game-category">PUZZLE</span>
+
+                        <h3>Cupcake Puzzle</h3>
+
+                        <p>
+                            Put the pieces together and create
+                            delicious cupcake pictures.
+                        </p>
+
+                        <div class="game-details">
+                            <span>🧩 Puzzle</span>
+                            <span>🔒 In Development</span>
+                        </div>
+
+                        <button class="btn btn-secondary" disabled>
+                            Coming Soon
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Chocolate Maze -->
+
+                <article class="game-card coming-soon">
+
+                    <div class="game-cover chocolate-cover">
+
+                        <span class="game-status development">
+                            Coming Soon
+                        </span>
+
+                        <span class="game-emoji">🍫</span>
+
+                    </div>
+
+                    <div class="game-card-content">
+
+                        <span class="game-category">ADVENTURE</span>
+
+                        <h3>Chocolate Maze</h3>
+
+                        <p>
+                            Find your way through a mysterious
+                            maze filled with chocolate treasures.
+                        </p>
+
+                        <div class="game-details">
+                            <span>🗺️ Adventure</span>
+                            <span>🔒 In Development</span>
+                        </div>
+
+                        <button class="btn btn-secondary" disabled>
+                            Coming Soon
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Donut Rush -->
+
+                <article class="game-card coming-soon">
+
+                    <div class="game-cover donut-cover">
+
+                        <span class="game-status development">
+                            Coming Soon
+                        </span>
+
+                        <span class="game-emoji">🍩</span>
+
+                    </div>
+
+                    <div class="game-card-content">
+
+                        <span class="game-category">ARCADE</span>
+
+                        <h3>Donut Rush</h3>
+
+                        <p>
+                            Race through a sweet world,
+                            overcome obstacles and collect donuts.
+                        </p>
+
+                        <div class="game-details">
+                            <span>⚡ Speed</span>
+                            <span>🔒 In Development</span>
+                        </div>
+
+                        <button class="btn btn-secondary" disabled>
+                            Coming Soon
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Candy Match -->
+
+                <article class="game-card coming-soon">
+
+                    <div class="game-cover match-cover">
+
+                        <span class="game-status development">
+                            Coming Soon
+                        </span>
+
+                        <span class="game-emoji">🍬</span>
+
+                    </div>
+
+                    <div class="game-card-content">
+
+                        <span class="game-category">STRATEGY</span>
+
+                        <h3>Candy Match</h3>
+
+                        <p>
+                            Match colorful candies and create
+                            delicious combinations to earn points.
+                        </p>
+
+                        <div class="game-details">
+                            <span>💡 Strategy</span>
+                            <span>🔒 In Development</span>
+                        </div>
+
+                        <button class="btn btn-secondary" disabled>
+                            Coming Soon
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Leaderboard and recent activity -->
+
+        <div class="dashboard-bottom">
+
+            <section id="leaderboard" class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <span class="panel-icon">🏆</span>
+
+                    <div>
+                        <h2>Leaderboard</h2>
+                        <p>Our sweetest champions</p>
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="leaderboard-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Rank</th>
+                                <th scope="col">Player</th>
+                                <th scope="col">Points</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaderboardBody">
+
+                            <tr>
+                                <td colspan="3" class="empty-state">
+                                    No scores yet. Be the first champion!
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Recent activity -->
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <span class="panel-icon">📋</span>
+
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Your latest sweet adventures</p>
+                    </div>
+
+                </div>
+
+                <div id="recentActivity" class="activity-list">
+
+                    <div class="empty-state">
+
+                        <span class="empty-icon">🍭</span>
+
+                        <p>You haven't played any games yet.</p>
+
+                        <a href="#games">Start your first game!</a>
+
+                    </div>
+
+                </div>
+
+                <a href="profile.html" class="view-all">
+                    View Full History →
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <a href="games.html" class="brand">
+            🍭 CandyLand
+        </a>
+
+        <p>A sweet world of games and endless fun.</p>
+
+        <p>&copy; 2026 CandyLand. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

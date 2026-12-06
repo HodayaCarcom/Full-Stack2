@@ -1,0 +1,312 @@
+
+/* =========================
+   CandyLand - Global Styles
+   ========================= */
+
+:root {
+    --primary: #d94691;
+    --primary-dark: #b52c73;
+    --secondary: #a78bfa;
+    --pink: #f9a8d4;
+    --purple: #c4b5fd;
+    --mint: #a7f3d0;
+    --cream: #fff7ed;
+    --background: #fff5fa;
+    --white: #ffffff;
+    --text: #4a2545;
+    --muted: #80667b;
+    --border: #efd6e5;
+    --success: #16834a;
+    --error: #c62848;
+    --shadow: 0 12px 35px rgba(130, 50, 110, 0.12);
+}
+
+/* Reset */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.3;
+}
+
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Brand */
+
+.brand {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: -1px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        #d94691,
+        #a855c7
+    );
+    box-shadow: 0 6px 16px rgba(217, 70, 145, 0.22);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 8px 22px rgba(217, 70, 145, 0.35);
+}
+
+.btn-secondary {
+    background-color: var(--purple);
+    color: var(--text);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Accessibility */
+
+:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* Form elements */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background-color: #fffafd;
+    color: var(--text);
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(217, 70, 145, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #ad95a6;
+}
+
+.input-hint {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+}
+
+/* Form messages */
+
+.form-message {
+    font-size: 0.9rem;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.error {
+    padding: 10px;
+    color: var(--error);
+    background-color: #ffe4e9;
+}
+
+.form-message.success {
+    padding: 10px;
+    color: var(--success);
+    background-color: #dcfce7;
+}
+
+/* Utility classes */
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* JavaScript dynamic states */
+
+.hidden {
+    display: none !important;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.memory-card.matched:disabled {
+    opacity: 1;
+}
+
+.current-player {
+    background-color: #fce7f3;
+    font-weight: 700;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #fce7f3;
+    font-size: 25px;
+}
+
+.activity-info h4 {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.activity-info p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}

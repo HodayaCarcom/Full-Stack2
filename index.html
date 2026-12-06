@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CandyLand | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+        <a href="index.html" class="brand">
+            🍭 CandyLand
+        </a>
+        <p>A sweet world of games!</p>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-illustration">
+            <div class="floating-candy candy-one">🍭</div>
+            <div class="floating-candy candy-two">🍬</div>
+            <div class="floating-candy candy-three">🍩</div>
+            <div class="floating-candy candy-four">🍫</div>
+            <div class="floating-candy candy-five">🧁</div>
+
+            <div class="welcome-content">
+                <span class="welcome-icon">🍭</span>
+                <h1>Welcome to CandyLand!</h1>
+                <p>
+                    Enter a magical world of sweets,
+                    exciting games and sweet challenges.
+                </p>
+                <p>Play. Collect points. Become a champion!</p>
+            </div>
+        </section>
+
+        <section class="auth-card">
+
+            <div class="auth-card-heading">
+                <span class="card-icon">🍬</span>
+                <h2>Welcome Back!</h2>
+                <p>Log in to continue your sweet adventure.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+
+                <p id="loginMessage" class="form-message"
+                   role="status" aria-live="polite"></p>
+
+                <button type="submit" class="btn btn-primary">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Sign up</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+        <p>&copy; 2026 CandyLand | Made for sweet adventures</p>
+    </footer>
+
+</body>
+</html>

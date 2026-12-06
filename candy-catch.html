@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CandyLand | Candy Catch</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/candy-catch.css">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/candy-catch.js" defer></script>
+</head>
+
+<body class="catch-page">
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="games.html" class="brand">
+                🍭 CandyLand
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="games.html" class="active">🎮 Games</a>
+                <a href="games.html#leaderboard">🏆 Leaderboard</a>
+                <a href="profile.html">👤 My Profile</a>
+            </nav>
+
+            <div class="header-user">
+                <span class="user-avatar">🍬</span>
+                <span id="headerUsername">Player</span>
+                <button id="logoutBtn" class="logout-btn" type="button">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container game-main">
+
+        <a href="games.html" class="back-link">
+            ← Back to Games
+        </a>
+
+        <section class="game-title-banner">
+            <span class="section-label">ARCADE CHALLENGE</span>
+            <h1>🧺 Candy Catch</h1>
+            <p>Catch the sweets, avoid the bombs and beat your high score!</p>
+        </section>
+
+        <div class="game-layout">
+
+            <!-- Main game -->
+
+            <section class="game-panel" aria-label="Candy Catch game">
+
+                <div class="game-hud">
+
+                    <div class="hud-item">
+                        <span>⭐ Score</span>
+                        <strong id="catchScore">0</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>❤️ Lives</span>
+                        <strong id="catchLives">❤️❤️❤️</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>⏱️ Time</span>
+                        <strong id="catchTime">60</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>🏆 Best</span>
+                        <strong id="catchBest">0</strong>
+                    </div>
+
+                </div>
+
+                <div id="catchArea" class="catch-area" tabindex="0"
+                     aria-label="Game area">
+
+                    <div class="sky-decoration" aria-hidden="true">
+                        <span class="cloud cloud-one">☁️</span>
+                        <span class="cloud cloud-two">☁️</span>
+                        <span class="cloud cloud-three">☁️</span>
+                        <span class="land-candy land-one">🍭</span>
+                        <span class="land-candy land-two">🍭</span>
+                    </div>
+
+                    <div class="ground"></div>
+
+                    <div id="fallingItems"></div>
+
+                    <div id="basket" class="basket" aria-label="Basket">
+                        🧺
+                    </div>
+
+                    <!-- Start screen -->
+
+                    <div id="catchStartScreen" class="game-overlay">
+
+                        <div class="overlay-content">
+                            <span class="overlay-icon">🍬</span>
+                            <h2>Ready to Catch?</h2>
+                            <p>A sweet rain of candies is waiting for you!</p>
+
+                            <div class="difficulty-selection">
+                                <label for="catchDifficulty">
+                                    Choose Difficulty
+                                </label>
+
+                                <select id="catchDifficulty">
+                                    <option value="easy">Easy</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+
+                            <button id="catchStartBtn"
+                                    class="btn btn-primary" type="button">
+                                ▶ Start Game
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Pause screen -->
+
+                    <div id="catchPauseScreen" class="game-overlay hidden">
+
+                        <div class="overlay-content">
+                            <span class="overlay-icon">⏸️</span>
+                            <h2>Game Paused</h2>
+                            <p>Take a little sweet break.</p>
+
+                            <button id="catchResumeBtn"
+                                    class="btn btn-primary" type="button">
+                                Continue Playing
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- End screen -->
+
+                    <div id="catchEndScreen" class="game-overlay hidden">
+
+                        <div class="overlay-content">
+                            <span class="overlay-icon">🏆</span>
+                            <h2 id="catchResultTitle">Game Over!</h2>
+
+                            <p>Your final score</p>
+                            <strong id="catchFinalScore" class="final-score">
+                                0
+                            </strong>
+
+                            <p id="catchResultMessage"></p>
+
+                            <button id="catchRestartBtn"
+                                    class="btn btn-primary" type="button">
+                                🔄 Play Again
+                            </button>
+
+                            <a href="games.html" class="btn btn-secondary">
+                                Back to Games
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Game controls -->
+
+                <div class="game-controls">
+
+                    <button id="catchPauseBtn"
+                            class="btn btn-secondary"
+                            type="button" disabled>
+                        ⏸ Pause
+                    </button>
+
+                    <button id="catchResetBtn"
+                            class="btn btn-secondary" type="button">
+                        🔄 Restart
+                    </button>
+
+                </div>
+
+                <div class="touch-controls">
+
+                    <button id="moveLeftBtn"
+                            class="direction-btn"
+                            type="button"
+                            aria-label="Move left">
+                        ←
+                    </button>
+
+                    <span>Move your basket</span>
+
+                    <button id="moveRightBtn"
+                            class="direction-btn"
+                            type="button"
+                            aria-label="Move right">
+                        →
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Instructions -->
+
+            <aside class="game-sidebar">
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <span class="panel-icon">📖</span>
+                        <div>
+                            <h2>How to Play</h2>
+                            <p>Learn the rules</p>
+                        </div>
+                    </div>
+
+                    <ol class="instructions-list">
+                        <li>Choose your difficulty level.</li>
+                        <li>Move the basket using the arrow keys or buttons.</li>
+                        <li>Catch falling candies to earn points.</li>
+                        <li>Avoid bombs to protect your lives.</li>
+                        <li>Survive until the timer reaches zero.</li>
+                    </ol>
+
+                    <div class="keyboard-guide">
+                        <kbd>←</kbd>
+                        <kbd>→</kbd>
+                        <p>Move left and right</p>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <span class="panel-icon">🍬</span>
+                        <div>
+                            <h2>Candy Guide</h2>
+                            <p>Know what to catch</p>
+                        </div>
+                    </div>
+
+                    <div class="candy-guide-row">
+                        <span>🍬 Regular Candy</span>
+                        <strong>+10</strong>
+                    </div>
+
+                    <div class="candy-guide-row">
+                        <span>🍭 Lollipop</span>
+                        <strong>+20</strong>
+                    </div>
+
+                    <div class="candy-guide-row">
+                        <span>🍫 Chocolate</span>
+                        <strong>+30</strong>
+                    </div>
+
+                    <div class="candy-guide-row">
+                        <span>🧁 Cupcake</span>
+                        <strong>+50</strong>
+                    </div>
+
+                    <div class="candy-guide-row danger">
+                        <span>💣 Bomb</span>
+                        <strong>-1 Life</strong>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <span class="panel-icon">🎯</span>
+                        <div>
+                            <h2>Difficulty Levels</h2>
+                        </div>
+                    </div>
+
+                    <div class="level-info easy-level">
+                        <strong>Easy</strong>
+                        <p>Slow candies and fewer bombs.</p>
+                    </div>
+
+                    <div class="level-info medium-level">
+                        <strong>Medium</strong>
+                        <p>Faster candies and more bombs.</p>
+                    </div>
+
+                    <div class="level-info hard-level">
+                        <strong>Hard</strong>
+                        <p>Fast action and dangerous surprises!</p>
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="games.html" class="brand">🍭 CandyLand</a>
+        <p>A sweet world of games and endless fun.</p>
+        <p>&copy; 2026 CandyLand. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
