@@ -307,3 +307,9 @@
         font-size: 1.7rem;
     }
 }
+/* Date of birth input */
+
+#birthDate {
+    direction: ltr;
+    text-align: left;
+}
