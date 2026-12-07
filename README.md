@@ -605,7 +605,7 @@ Other possible improvements:
 ## Authors
 
 - Hodaya Carcom
-- [Partner Name]
+- Naama Meray
 
 ## Academic Information
 
