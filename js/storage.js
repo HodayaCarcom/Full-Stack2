@@ -13,7 +13,13 @@ const Storage = {
     getUsers() {
         const data = localStorage.getItem(this.USERS_KEY);
 
-        return data ? JSON.parse(data) : [];
+        // Protect against corrupted data in Local Storage
+        try {
+            return data ? JSON.parse(data) : [];
+        } catch (error) {
+            console.error("Corrupted users data", error);
+            return [];
+        }
     },
 
     // Save all registered users

@@ -616,5 +616,3 @@ Other possible improvements:
 ---
 
 🍭 CandyLand – Play. Collect Points. Become a Champion!
-# Full-Stack2
-Interactive candy-themed gaming website using HTML, CSS and JavaScript.

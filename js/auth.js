@@ -75,7 +75,8 @@ function validateRegistration(data) {
     if (
         !data.birthDate ||
         Number.isNaN(birthDate.getTime()) ||
-        birthDate > new Date()
+        birthDate > new Date() ||
+        birthDate.getFullYear() < 1900
     ) {
         return "Please enter a valid date of birth.";
     }
@@ -456,6 +457,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             document.getElementById("birthDate").max =
                 new Date().toLocaleDateString("en-CA");
+
+            document.getElementById("birthDate").min = "1900-01-01";
         }
 
         return;
